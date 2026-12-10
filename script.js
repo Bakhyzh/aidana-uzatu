@@ -109,36 +109,15 @@ if (updateClock()) {
 
 if (settings.media.audio) {
   const audio = byId("audio");
-  const musicButton = byId("music-button");
-  const musicStatus = byId("music-status");
-
-  function updateMusicButton() {
-    musicButton.setAttribute("aria-pressed", String(!audio.paused));
-    musicButton.setAttribute("aria-label", audio.paused ? "Әуенді қосу" : "Әуенді кідірту");
-    byId("music-icon").textContent = audio.paused ? "♪" : "Ⅱ";
-  }
-
   audio.src = settings.media.audio;
-  musicButton.hidden = false;
-  audio.addEventListener("playing", updateMusicButton);
-  audio.addEventListener("pause", updateMusicButton);
-  audio.addEventListener("error", () => {
-    musicStatus.textContent = "Әуенді қосу мүмкін болмады.";
-    musicButton.hidden = true;
-  });
-  musicButton.addEventListener("click", async () => {
-    musicStatus.textContent = "";
-    if (!audio.paused) {
-      audio.pause();
-      return;
-    }
-    try {
-      await audio.play();
-    } catch {
-      if (audio.error) musicStatus.textContent = "Әуенді қосу мүмкін болмады.";
+
+  audio.play().catch((error) => {
+    if (error.name === "NotAllowedError") {
+      document.addEventListener("click", () => {
+        audio.play().catch(() => {});
+      }, { once: true });
     }
   });
-  audio.play().catch(updateMusicButton);
 }
 
 const form = byId("rsvp-form");

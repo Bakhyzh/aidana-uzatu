@@ -88,15 +88,13 @@ h2, h3 {
 }
 
 .date-section time { font-size: .95rem; }
-.music { margin-top: 1.45rem; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cover h1, .cover-caption, .cover time, .music button {
+  .cover h1, .cover-caption, .cover time {
     animation: cover-enter .65s ease-out both;
   }
   .cover-caption { animation-delay: .1s; }
   .cover time { animation-delay: .19s; }
-  .music button { animation-delay: .28s; }
   .cover-flowers { animation: flowers-enter .85s ease-out both; }
 }
 
@@ -108,30 +106,6 @@ h2, h3 {
 @keyframes flowers-enter {
   from { opacity: 0; transform: translateX(.8rem); }
   to { opacity: 1; transform: translateX(0); }
-}
-
-.music button {
-  position: relative;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  border: 1px solid #7c3b47;
-  background: white;
-  color: var(--wine);
-}
-
-.music svg { position: absolute; inset: 0; width: 100%; fill: currentColor; }
-.music text { font: 600 9px system-ui, sans-serif; letter-spacing: .08em; }
-.music span {
-  display: grid;
-  place-items: center;
-  margin: .55rem auto 0;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 50%;
-  background: var(--wine);
-  color: white;
-  font-size: 1.18rem;
 }
 
 .lace {
