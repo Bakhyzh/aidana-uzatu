@@ -42,10 +42,12 @@ const dateTime = `${settings.date}T${settings.time}:00+05:00`;
 const eventTime = Date.parse(dateTime);
 const [year, month, day] = settings.date.split("-").map(Number);
 const dateLabel = `${day} ${months[month - 1]} ${year}`;
+const numericDate = settings.date.split("-").reverse().join(".");
 byId("cover-date").dateTime = dateTime;
-byId("cover-date").textContent = `${dateLabel} · ${settings.time}`;
+byId("cover-day").textContent = numericDate;
+byId("cover-hour").textContent = settings.time;
 byId("event-date").dateTime = dateTime;
-byId("event-date").textContent = `${settings.date.split("-").reverse().join(".")} | ${settings.time}`;
+byId("event-date").textContent = `${numericDate} | ${settings.time}`;
 
 function renderCalendar() {
   byId("calendar-month").textContent = `${months[month - 1]} ${year}`;
