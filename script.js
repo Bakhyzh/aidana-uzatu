@@ -138,6 +138,7 @@ if (settings.media.audio) {
       if (audio.error) musicStatus.textContent = "Әуенді қосу мүмкін болмады.";
     }
   });
+  audio.play().catch(updateMusicButton);
 }
 
 const form = byId("rsvp-form");
