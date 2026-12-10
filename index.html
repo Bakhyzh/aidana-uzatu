@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Қыз ұзату тойына шақыру">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Қыз ұзату тойына шақыру">
+  <meta property="og:description" content="Қуанышты күнімізде бізбен бірге болыңыздар!">
+  <title>Қыз ұзату тойына шақыру</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marck+Script&display=swap" media="print" onload="this.media='all'">
+  <script src="settings.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="invitation">
+    <header class="cover">
+      <img class="cover-flowers" id="cover-flowers" alt="" fetchpriority="high" hidden>
+      <div class="cover-copy">
+        <h1 id="name"></h1>
+        <p class="cover-caption" aria-label="Қыз ұзату">QYZ UZATU</p>
+        <div class="cover-rule" aria-hidden="true"></div>
+        <time id="cover-date"></time>
+        <div class="music">
+          <button type="button" id="music-button" aria-label="Әуенді қосу" aria-pressed="false" hidden>
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <defs><path id="music-circle" d="M 11,36 a 25,25 0 0,1 50,0 a 25,25 0 0,1 -50,0"/></defs>
+              <text><textPath href="#music-circle" startOffset="25%" text-anchor="middle">Әуен</textPath></text>
+            </svg>
+            <span id="music-icon" aria-hidden="true">♪</span>
+          </button>
+          <audio id="audio" preload="none" loop></audio>
+          <p id="music-status" class="sr-only" role="status"></p>
+        </div>
+      </div>
+    </header>
+
+    <div class="lace" aria-hidden="true"></div>
+
+    <section class="section greeting" aria-labelledby="greeting-title">
+      <h2 id="greeting-title">Құрметті қонақтар!</h2>
+      <p>Аяулы қызымыз <strong id="greeting-name"></strong> ұзатылғалы жатыр. Сіздерді ұзату тойына шақырамыз. Қуанышымызға ортақ болыңыздар!</p>
+      <p class="hosts">Той иелері — <strong id="hosts"></strong></p>
+    </section>
+
+    <section class="section date-section" aria-labelledby="date-title">
+      <div class="corner corner-first" aria-hidden="true"></div>
+      <div class="corner corner-last" aria-hidden="true"></div>
+      <h2 id="date-title">Той күні</h2>
+      <time id="event-date"></time>
+      <table class="calendar">
+        <caption id="calendar-month"></caption>
+        <thead>
+          <tr>
+            <th scope="col"><abbr title="Дүйсенбі">Дс</abbr></th>
+            <th scope="col"><abbr title="Сейсенбі">Сс</abbr></th>
+            <th scope="col"><abbr title="Сәрсенбі">Ср</abbr></th>
+            <th scope="col"><abbr title="Бейсенбі">Бс</abbr></th>
+            <th scope="col"><abbr title="Жұма">Жм</abbr></th>
+            <th scope="col"><abbr title="Сенбі">Сб</abbr></th>
+            <th scope="col"><abbr title="Жексенбі">Жс</abbr></th>
+          </tr>
+        </thead>
+        <tbody id="calendar-days"></tbody>
+      </table>
+    </section>
+
+    <div class="lace" aria-hidden="true"></div>
+
+    <section class="section venue" aria-labelledby="venue-title">
+      <h2 id="venue-title">Мекенжайымыз</h2>
+      <address><span id="city"></span><br><span id="address"></span></address>
+      <p id="restaurant" class="restaurant"></p>
+      <div class="map-action">
+        <svg class="map-arrow" viewBox="0 0 70 60" aria-hidden="true">
+          <path d="M9 4C0 35 31 43 61 34M48 26l14 8-9 13"/>
+        </svg>
+        <a id="map-link" class="button" target="_blank" rel="noopener">2GIS картасынан ашу</a>
+      </div>
+      <iframe id="map" title="Той өтетін жердің картасы" loading="lazy" hidden></iframe>
+    </section>
+
+    <div class="lace" aria-hidden="true"></div>
+
+    <section class="section rsvp" aria-labelledby="rsvp-title">
+      <h2 id="rsvp-title">Сауалнама</h2>
+      <p>Тойға қатысатыныңызды растауыңызды өтінеміз</p>
+      <form id="rsvp-form" novalidate>
+        <fieldset id="rsvp-fields">
+          <label class="field-label" for="guest-name">Есіміңіз</label>
+          <input id="guest-name" name="guest_name" autocomplete="name" maxlength="100" required>
+
+          <fieldset class="choices">
+            <legend>Тойға келесіз бе?</legend>
+            <label><input type="radio" name="attendance" value="yes" required> Иә, әрине</label>
+            <label><input type="radio" name="attendance" value="with_spouse"> Жұбайыммен келемін</label>
+            <label><input type="radio" name="attendance" value="no"> Өкінішке қарай, келе алмаймын</label>
+          </fieldset>
+
+          <div id="guest-counter" class="counter" role="group" aria-labelledby="counter-label" hidden>
+            <p id="counter-label">Сізбен бірге келетін қонақтар саны</p>
+            <div class="counter-controls">
+              <button type="button" id="guest-minus" aria-label="Қонақ санын азайту">−</button>
+              <output id="guest-count" aria-live="polite">0</output>
+              <button type="button" id="guest-plus" aria-label="Қонақ санын көбейту">+</button>
+            </div>
+          </div>
+        </fieldset>
+        <button id="submit-response" class="button" type="submit">Жіберу</button>
+        <p id="form-status" role="status" aria-atomic="true"></p>
+      </form>
+      <noscript><p>Сауалнаманы толтыру үшін JavaScript қосыңыз.</p></noscript>
+    </section>
+
+    <div class="lace" aria-hidden="true"></div>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title" class="section">Қуанышты күнімізде бізбен бірге болыңыздар!</h2>
+      <div class="countdown">
+        <img id="attire" alt="" loading="lazy" hidden>
+        <div class="countdown-content">
+          <h3 id="countdown-title">Той салтанатына дейін</h3>
+          <dl id="countdown-values">
+            <div><dt>күн</dt><dd id="days">00</dd></div>
+            <div><dt>сағат</dt><dd id="hours">00</dd></div>
+            <div><dt>минут</dt><dd id="minutes">00</dd></div>
+            <div><dt>секунд</dt><dd id="seconds">00</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

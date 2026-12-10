@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 24">
+  <defs>
+    <pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0l4 4m0-4L0 4" fill="none" stroke="#510d1c" stroke-width=".29" opacity=".56"/>
+    </pattern>
+    <g id="petals" fill="none" stroke="#510d1c" stroke-width="1.1">
+      <path d="M0 0C-8-2-4-9 0-4 4-9 8-2 0 0Zm0 0C-8 2-4 9 0 4 4 9 8 2 0 0Z"/>
+      <circle r="1.25" fill="#510d1c"/>
+    </g>
+  </defs>
+  <path d="M0 5q6-6 12 0 6-6 12 0 6-6 12 0 6-6 12 0v14q-6 6-12 0-6 6-12 0-6 6-12 0-6 6-12 0Z"
+        fill="url(#mesh)" stroke="#510d1c" stroke-width="1.2"/>
+  <path d="M0 8c8 0 15 8 24 8s16-8 24-8M0 16c8 0 15-8 24-8s16 8 24 8" fill="none" stroke="#510d1c" stroke-width="1.3"/>
+  <use href="#petals" x="12" y="12"/><use href="#petals" x="36" y="12"/>
+  <path d="M0 6h48M0 18h48" stroke="#510d1c" stroke-dasharray="1 2" opacity=".65"/>
+</svg>
