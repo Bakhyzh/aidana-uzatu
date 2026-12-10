@@ -109,12 +109,48 @@ if (updateClock()) {
 
 if (settings.media.audio) {
   const audio = byId("audio");
+  const musicButton = byId("music-button");
+  const musicStatus = byId("music-status");
+  byId("music").hidden = false;
   audio.src = settings.media.audio;
+
+  function setMusicPlaying(playing) {
+    musicButton.setAttribute("aria-pressed", String(playing));
+    musicButton.setAttribute("aria-label", playing ? "Әуенді кідірту" : "Әуенді қосу");
+    byId("music-icon").textContent = playing ? "Ⅱ" : "▶";
+  }
+
+  function showMusicError() {
+    setMusicPlaying(false);
+    musicStatus.textContent = "Әуенді қосу мүмкін болмады. Қайта басып көріңіз.";
+  }
+
+  function playMusic() {
+    audio.play().catch((error) => {
+      if (error.name !== "AbortError") showMusicError();
+    });
+  }
+
+  audio.addEventListener("playing", () => {
+    musicStatus.textContent = "";
+    setMusicPlaying(true);
+  });
+  audio.addEventListener("pause", () => setMusicPlaying(false));
+  audio.addEventListener("error", showMusicError);
+
+  musicButton.addEventListener("click", () => {
+    if (audio.paused) {
+      if (audio.error) audio.load();
+      playMusic();
+    } else {
+      audio.pause();
+    }
+  });
 
   audio.play().catch((error) => {
     if (error.name === "NotAllowedError") {
-      document.addEventListener("click", () => {
-        audio.play().catch(() => {});
+      document.addEventListener("click", (event) => {
+        if (audio.paused && !musicButton.contains(event.target)) playMusic();
       }, { once: true });
     }
   });

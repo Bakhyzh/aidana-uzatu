@@ -89,6 +89,43 @@ h2, h3 {
 
 .date-section time { font-size: .95rem; }
 
+.music { margin-top: 1.15rem; }
+
+#music-button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--wine);
+  touch-action: manipulation;
+}
+
+.music-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  font: 650 7.5px system-ui, sans-serif;
+  letter-spacing: .055em;
+}
+
+#music-icon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--wine);
+  color: #fff;
+  font-size: .9rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .cover h1, .cover-caption, .cover time {
     animation: cover-enter .65s ease-out both;
