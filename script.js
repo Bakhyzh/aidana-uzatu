@@ -107,11 +107,12 @@ if (updateClock()) {
   }, 1000);
 }
 
+byId("music").hidden = !settings.media.audio;
+
 if (settings.media.audio) {
   const audio = byId("audio");
   const musicButton = byId("music-button");
   const musicStatus = byId("music-status");
-  byId("music").hidden = false;
   audio.src = settings.media.audio;
 
   function setMusicPlaying(playing) {
