@@ -6,8 +6,8 @@ const months = [
 ];
 
 document.title = `${settings.name} · Қыз ұзату`;
-byId("name").textContent = settings.name;
-byId("greeting-name").textContent = settings.name;
+byId("name").textContent = settings.coverName;
+byId("greeting-name").textContent = settings.invitationName;
 byId("hosts").textContent = settings.hosts;
 byId("restaurant").textContent = settings.restaurant;
 byId("city").textContent = settings.city;
@@ -45,7 +45,7 @@ const dateLabel = `${day} ${months[month - 1]} ${year}`;
 byId("cover-date").dateTime = dateTime;
 byId("cover-date").textContent = `${dateLabel} · ${settings.time}`;
 byId("event-date").dateTime = dateTime;
-byId("event-date").textContent = `${dateLabel} · сағат ${settings.time}`;
+byId("event-date").textContent = `${settings.date.split("-").reverse().join(".")} | ${settings.time}`;
 
 function renderCalendar() {
   byId("calendar-month").textContent = `${months[month - 1]} ${year}`;

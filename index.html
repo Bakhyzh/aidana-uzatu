@@ -41,17 +41,24 @@
 
     <section class="section greeting" aria-labelledby="greeting-title">
       <h2 id="greeting-title">Құрметті қонақтар!</h2>
-      <p>Аяулы қызымыз <strong id="greeting-name"></strong> ұзатылғалы жатыр. Сіздерді ұзату тойына шақырамыз. Қуанышымызға ортақ болыңыздар!</p>
+      <p class="greeting-intro">Сіздерді<br>аяулы қызымыз</p>
+      <p id="greeting-name" class="greeting-name"></p>
+      <p class="greeting-copy">Ата-анасының аялы алақанынан — құтты босағасына шығарып салу рәсіміне арналған салтанатты дастарханымыздың қадірлі қонағы болуға шақырамыз!</p>
       <p class="hosts">Той иелері — <strong id="hosts"></strong></p>
     </section>
+
+    <div class="lace" aria-hidden="true"></div>
 
     <section class="section date-section" aria-labelledby="date-title">
       <div class="corner corner-first" aria-hidden="true"></div>
       <div class="corner corner-last" aria-hidden="true"></div>
-      <h2 id="date-title">Той күні</h2>
-      <time id="event-date"></time>
+      <h2 id="date-title" class="sr-only">Той күні</h2>
+      <div class="date-copy">
+        <time id="event-date"></time>
+        <p>Бұл күн — қызымыздың жүрегінде мәңгі сақталатын, жаңа өмірінің бастауы болар айрықша күн!</p>
+      </div>
       <table class="calendar">
-        <caption id="calendar-month"></caption>
+        <caption id="calendar-month" class="sr-only"></caption>
         <thead>
           <tr>
             <th scope="col"><abbr title="Дүйсенбі">Дс</abbr></th>

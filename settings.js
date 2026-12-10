@@ -1,6 +1,8 @@
 // Дата и время указываются по Алматы. Формат даты — ГГГГ-ММ-ДД.
 window.invitationSettings = {
   name: "Айдана",
+  coverName: "Aidana",
+  invitationName: "Айдананың",
   hosts: "Асылбек пен Ажар",
   date: "2027-01-16",
   time: "19:00",

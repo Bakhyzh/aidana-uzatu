@@ -5,7 +5,7 @@
   --ink: #332628;
   --border: #9d8087;
   --page-width: 30rem;
-  --display: "Marck Script", "Snell Roundhand", Georgia, serif;
+  --display: "Snell Roundhand", "Marck Script", Georgia, serif;
   --calligraphy: "Great Vibes", "Snell Roundhand", Georgia, cursive;
   font-family: system-ui, -apple-system, sans-serif;
   color: var(--ink);
@@ -118,8 +118,32 @@ h2, h3 {
 
 .section { padding: 3rem clamp(1.25rem, 7.7vw, 2.75rem); text-align: center; }
 .section p { margin: .9rem auto 0; }
-.greeting p { max-width: 23rem; }
-.greeting strong { font-weight: 600; }
+.greeting {
+  padding-block: 2.8rem 3.7rem;
+  padding-inline: clamp(1rem, 5vw, 1.75rem);
+}
+
+.greeting h2 { font-size: clamp(2.15rem, 9.3vw, 3.15rem); }
+
+.greeting .greeting-intro,
+.greeting .greeting-copy {
+  max-width: 20rem;
+  font-size: clamp(.79rem, 3.55vw, .94rem);
+  font-weight: 500;
+  line-height: 1.48;
+  text-transform: uppercase;
+  letter-spacing: .025em;
+}
+
+.greeting .greeting-intro { margin-top: 2.45rem; }
+
+.greeting .greeting-name {
+  margin: .65rem auto .9rem;
+  font: 400 clamp(2.5rem, 10vw, 3.5rem)/1.12 var(--display);
+  color: var(--wine);
+}
+
+.greeting .hosts { margin-top: 1.6rem; font-size: .9rem; }
 
 .date-section {
   position: relative;
@@ -127,17 +151,31 @@ h2, h3 {
   overflow: hidden;
   background: var(--wine-dark);
   color: white;
-  padding-block: 4.1rem;
+  padding-block: 5.1rem 5.5rem;
 }
 
-.date-section h2 { color: white; margin-bottom: .85rem; }
+.date-copy {
+  width: min(100%, 19rem);
+  margin-inline: auto;
+  text-align: left;
+}
+
+.date-copy time {
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.date-copy p {
+  margin-top: .45rem;
+  font: 400 clamp(1.25rem, 5.5vw, 1.65rem)/1.28 var(--display);
+}
 .corner {
   position: absolute;
   z-index: -1;
-  width: 7.1rem;
+  width: clamp(6rem, 29vw, 9rem);
   aspect-ratio: 1;
   background: var(--corner-image, none) center / contain no-repeat;
-  opacity: .64;
+  opacity: .83;
 }
 
 .corner-first { top: 0; right: 0; }
@@ -147,12 +185,11 @@ h2, h3 {
   table-layout: fixed;
   border-collapse: collapse;
   width: min(100%, 17rem);
-  margin: 1.75rem auto 0;
+  margin: 2rem auto 0;
   font-variant-numeric: tabular-nums;
   font-size: .9rem;
 }
 
-.calendar caption { text-transform: capitalize; margin-bottom: .55rem; }
 .calendar th { font-size: .78rem; font-weight: 600; padding-bottom: .28rem; }
 .calendar abbr { text-decoration: none; }
 .calendar td { height: 2rem; line-height: 1; }
