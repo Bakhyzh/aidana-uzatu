@@ -17,7 +17,7 @@ window.invitationSettings = {
     audio: ""
   },
   supabase: {
-    url: "", // https://<project-ref>.supabase.co
-    publishableKey: "" // Публичный ключ sb_publishable_…
+    url: "https://bwuluwfuybsfctcyabcu.supabase.co",
+    publishableKey: "sb_publishable_wgiEA80sarxnJB0JKCzZqg_rIearBUo" // Публичный ключ sb_publishable_…
   }
 };
