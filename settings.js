@@ -16,7 +16,7 @@ window.invitationSettings = {
     attire: "media/attire.webp",
     lace: "media/lace.svg",
     corner: "media/corner.svg",
-    audio: ""
+    audio: "media/musicA.mp3"
   },
   supabase: {
     url: "https://bwuluwfuybsfctcyabcu.supabase.co",
